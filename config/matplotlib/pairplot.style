@@ -1,0 +1,6 @@
+axes.grid: False
+axes.spines.left: False
+xtick.bottom: False
+xtick.labelbottom: False
+ytick.left: False
+ytick.labelleft: False

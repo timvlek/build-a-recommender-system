@@ -1,0 +1,11 @@
+axes.grid.axis: y
+axes.titlesize: 15
+axes.spines.left: True
+axes.spines.right: False
+axes.spines.top: False
+xtick.bottom: True
+xtick.labelbottom: True
+ytick.left: True
+ytick.labelleft: True
+xaxis.labellocation: left
+yaxis.labellocation: bottom
