@@ -15,6 +15,13 @@ type Testset = Sequence[
     ]
 ]
 
+__all__ = [
+    "ItemId",
+    "Rating",
+    "Testset",
+    "UserId",
+]
+
 type CandidateStrategy = Literal[
     "full",
     "random",

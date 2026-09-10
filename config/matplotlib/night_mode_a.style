@@ -1,0 +1,47 @@
+axes.edgecolor:                         darkgrey
+axes.facecolor:                         "121314"
+axes.labelcolor:                        darkgrey
+axes.titlecolor:                        white
+
+boxplot.boxprops.color:                 darkgrey
+boxplot.capprops.color:                 darkgrey
+boxplot.flierprops.color:               darkgrey
+boxplot.flierprops.markerfacecolor:     None
+boxplot.flierprops.markeredgecolor:     darkgrey
+boxplot.meanprops.color:                C2
+boxplot.meanprops.markerfacecolor:      C2
+boxplot.meanprops.markeredgecolor:      C2
+boxplot.medianprops.color:              C1
+boxplot.whiskerprops.color:             darkgrey
+
+figure.edgecolor:                       black
+figure.facecolor:                       "121314"
+
+grid.color:                             darkgrey
+hatch.color:                            darkgrey
+
+legend.edgecolor:                       0.8
+legend.facecolor:                       inherit
+legend.labelcolor:                      None
+
+lines.color:                            darkgrey
+lines.markeredgecolor:                  auto
+lines.markerfacecolor:                  auto
+
+xtick.color:                            darkgrey
+xtick.labelcolor:                       inherit
+
+ytick.color:                            darkgrey
+ytick.labelcolor:                       inherit
+
+patch.edgecolor:                        black
+patch.facecolor:                        C0
+
+pdf.inheritcolor:                       False
+
+savefig.edgecolor:                      auto
+savefig.facecolor:                      auto
+
+scatter.edgecolors:                     face
+
+text.color:                             white

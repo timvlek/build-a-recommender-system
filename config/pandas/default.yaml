@@ -1,10 +1,9 @@
 display.date_yearfirst: True
 display.expand_frame_repr: False
-display.float_format: "{:,.2f}"
-display.max_rows: None
-display.max_columns: None
+display.max_rows: Null
+display.max_columns: Null
 display.multi_sparse: True
 display.precision: 2
-display.width: None
+display.width: Null
 
 mode.chained_assignment: 'raise'

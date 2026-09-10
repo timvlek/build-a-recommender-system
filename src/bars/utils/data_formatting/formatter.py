@@ -92,7 +92,10 @@ class Formatter:
         return ''
     
     @staticmethod
-    def custom(x: object) -> object:
+    def custom(
+        x: object
+        # format: str = "custom"
+    ) -> object:
         """
         Formats numeric values for display based on their magnitude.
 

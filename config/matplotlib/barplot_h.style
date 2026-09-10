@@ -1,0 +1,19 @@
+axes.grid:              False
+axes.grid.axis:         x
+
+axes.spines.bottom:     False
+axes.spines.left:       True
+axes.spines.right:      False
+axes.spines.top:        False
+
+xtick.labelbottom:      True
+xtick.labeltop:         False
+
+ytick.labelleft:        True
+ytick.labelright:       False
+
+xtick.bottom:           False
+xtick.top:              False
+
+ytick.left:             False
+ytick.right:            False

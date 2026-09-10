@@ -1,11 +1,27 @@
-axes.grid.axis: y
-axes.titlesize: 15
-axes.spines.left: True
-axes.spines.right: False
-axes.spines.top: False
-xtick.bottom: True
-xtick.labelbottom: True
-ytick.left: True
-ytick.labelleft: True
-xaxis.labellocation: left
-yaxis.labellocation: bottom
+axes.grid:              True
+axes.grid.axis:         y
+
+axes.labelpad:          14
+axes.spines.bottom:     True
+axes.spines.left:       True
+axes.spines.right:      False
+axes.spines.top:        False
+axes.titlesize:         14
+
+grid.alpha:             0.2
+grid.color:             white
+grid.linestyle:         -
+grid.linewidth:         0.8
+
+figure.figsize:         3.6, 1.2
+
+xaxis.labellocation:    left
+yaxis.labellocation:    bottom
+
+xtick.bottom:           True
+xtick.labelbottom:      True
+xtick.labeltop:         False
+
+ytick.labelleft:        True
+ytick.labelright:       False
+ytick.left:             True

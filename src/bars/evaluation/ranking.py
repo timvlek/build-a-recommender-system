@@ -1,57 +1,23 @@
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Mapping
 
-from ..recommenders.recommender import (
-    Recommendation,
-    Recommender,
-)
-from ..types import UserId
-from .candidate_sampler import CandidateSampler
+from ..recommenders.recommender import Recommender
+from ..model_selection.types import Recommendations
 
 
-@dataclass(frozen=True)
-class UserRankings:
-    """
-    Ranked candidate items for each user.
-    """
-
-    rankings: Mapping[
-        UserId,
-        Sequence[Recommendation],
-    ]
-
-    def for_user(
-        self,
-        uid: UserId,
-    ) -> Sequence[Recommendation]:
-
-        return self.rankings.get(uid, ())
-
-    def top_k(
-        self,
-        uid: UserId,
-        k: int = 10,
-    ) -> Sequence[Recommendation]:
-
-        return self.for_user(uid)[:k]
-
-
-def generate_rankings(
+def generate_recommendations(
     recommender: Recommender,
-    users: Sequence[UserId],
-    user_candidates: CandidateSampler,
-    k: int | None = None,
-) -> UserRankings:
-
-    return UserRankings(
-        rankings={
-            user_id: recommender.recommend(
-                user_id=user_id,
-                candidate_items=user_candidates[user_id],
-                k=k,
-            )
-            for user_id in users
-        }
-    )
+    user_candidates: Mapping[int | str, set[int | str]],
+    *,
+    n: int,
+) -> Recommendations:
+    """Generate ranked Surprise predictions for each user's candidates."""
+    return {
+        raw_uid: recommender.recommend(
+            raw_uid=raw_uid,
+            candidate_items=candidates,
+            n=n,
+        )
+        for raw_uid, candidates in user_candidates.items()
+    }

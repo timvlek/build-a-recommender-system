@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import Any, Literal
 import json
 
-from surprise import AlgoBase
 import joblib
 import pickle
 import yaml
@@ -19,44 +18,52 @@ def save_model(
     name: str | None = None,
     *,
     path: str | Path = Path("../models"),
-    serialization_format: SerializationFormat = "joblib",
     metadata_format: MetadataFormat | None = None,
+    format: SerializationFormat = "joblib",
 ) -> None:
     """
-    Save a trained model, its metadata, and related artifacts to disk.
+    Save one or more trained models and optional metadata to disk.
 
-    Args:
-        model (AlgoBase):
-            The trained model pipeline to be saved.
-        name (str | None):
-            The name of the model directory. If None, the final pipeline
-            step name is used.
-        path (str | Path):
-            Directory where the model and related files will be saved.
-        serialization_format (SerializationFormat):
-            The serialization format in which the model will be saved.
-        metadata_format (StorageFormat):
-            The metadata_format in which metadata will be saved.
+    Parameters
+    ----------
+    model : Any
+        Model to save.
 
-    Raises:
-        ValueError:
-            If metadata_format is not one of None, 'json', 'yaml', or 'both'.
+    name: str or None, default=None
+        Directory and file name for the model. When omitted, the wrapped
+        algorithm's class name, or otherwise the model's class name, is used.
 
-    Returns:
-        None
+    path : str or pathlib.Path, default=Path("../models")
+        Parent directory in which model directories are created.
+
+    format : {"joblib", "pickle", "both"}, default="joblib"
+        Serialization format or formats to write.
+
+    metadata_format : {"json", "yaml", "both"} or None, default=None
+        Optional metadata format or formats to write.
+
+    Raises
+    ------
+    ValueError
+        If `names` does not have one entry per model, or either format option
+        is invalid.
     """
 
-    # Validate metadata_format.
-    if metadata_format is not None and metadata_format not in {"json", "yaml", "both"}:
+    # Validate the metadata_format paramater.
+    if metadata_format not in {None, "json", "yaml", "both"}:
         raise ValueError(
-            "metadata_format must be 'json', 'yaml', or 'both'"
+            "metadata_format must be None, 'json', 'yaml', or 'both'."
         )
 
-    # Use the provided name, or default to the final pipeline step name.
+    # Infer the model name if not provided.
     name = (
-        name 
-        if name is not None 
-        else model.__class__.__name__
+        name
+        if name is not None
+        else (
+            model._algorithm.__class__.__name__
+            if hasattr(model, "_algorithm")
+            else model.__class__.__name__
+        )
     )
 
     # Create model directory.
@@ -70,29 +77,32 @@ def save_model(
     metadata_format = (
         ("json", "yaml")
         if metadata_format == "both"
-        else (metadata_format,)
+        else (
+            () if metadata_format is None 
+            else (metadata_format,)
+        )
     )
 
-    # Determine serialization_format to save.
-    serialization_format = (
+    # Determine format to save.
+    format = (
         ("joblib", "pickle")
-        if serialization_format == "both"
-        else (serialization_format,)
+        if format == "both"
+        else (format,)
     )
-   
-    if "joblib" in serialization_format:
+
+    if "joblib" in format:
 
         # Save the model using joblib.
         joblib.dump(
             value=model,
-            filename=model_dir / "model.joblib"
+            filename=model_dir / f"{name}.joblib"
         )
     
-    if "pickle" in serialization_format:
+    if "pickle" in format:
 
         # Save the model using pickle.
         with open(
-            file=model_dir / "model.pkl",
+            file=model_dir / f"{name}.pkl",
             mode="wb"
         ) as file:
             pickle.dump(
@@ -101,7 +111,7 @@ def save_model(
             )
 
     # Save metadata if requested.
-    if metadata_format is not None:
+    if metadata_format:
 
         # Create metadata dictionary.
         metadata = {
@@ -110,27 +120,27 @@ def save_model(
             "model parameters": model.__dict__,
         }
 
-        # Save metadata in JOSN file.
-        if "json" in metadata_format:
-            with open(
-                file=model_dir / "metadata.json",
-                mode="w"
-            ) as f:
-                json.dump(
-                    obj=metadata,
-                    fp=f,
-                    indent=4,
-                    default=str
-                )
+    # Save metadata to JSON file.
+    if "json" in metadata_format:
+        with open(
+            file=model_dir / "metadata.json",
+            mode="w"
+        ) as f:
+            json.dump(
+                obj=metadata,
+                fp=f,
+                indent=4,
+                default=str
+            )
 
-        # Save metadata in YAML file.
-        if "yaml" in metadata_format:
-            with open(
-                file=model_dir / "metadata.yaml",
-                mode="w"
-            ) as f:
-                yaml.safe_dump(
-                    data=metadata,
-                    stream=f,
-                    sort_keys=False
-                )
+    # Save metadata to YAML file.
+    if "yaml" in metadata_format:
+        with open(
+            file=model_dir / "metadata.yaml",
+            mode="w"
+        ) as f:
+            yaml.safe_dump(
+                data=metadata,
+                stream=f,
+                sort_keys=False
+            )

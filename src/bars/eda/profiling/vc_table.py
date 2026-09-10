@@ -5,7 +5,7 @@ from collections.abc import Callable
 import pandas as pd
 import pandas.io.formats.style as style
 
-from bars.utils.data_formatting import Formatter
+from ...utils.data_formatting import Formatter
 
 
 AXIS = 'index'

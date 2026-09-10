@@ -1,120 +1,50 @@
-from .data import (
-    get_folds_files,
-    materialize_folds,
-    remove_cold_start_cases,
+from . import eda
+from . import evaluation
+from . import modelling
+from . import model_selection
+from . import recommenders
+from . import styling
+from . import types
+from . import utils
+from . import visualization
+
+# Imported directly, bypassing model_selection's __init__, to avoid a circular import
+# (these two modules import from bars.evaluation, which itself depends on bars.model_selection).
+from .model_selection.cross_validate import cross_validate
+from .model_selection.evaluate_models import evaluate_models
+
+# Every submodule below defines its own __all__; 
+# Collect them here so this file doesn't have to repeat every public name by hand.
+_submodules = (
+    eda,
+    evaluation,
+    modelling,
+    model_selection,
+    recommenders,
+    styling,
+    types,
+    utils,
+    visualization,
 )
 
-from .eda import (
-    calc_associations,
-    chi2_test,
-    distributions_test,
-    normal_tests,
-    profile_features,
-    summarize_dataset,
-    summarize_features,
-    vc_table,
-)
-
-from .evaluation import (
-    CandidateSampler,
-    RelevantItems,
-    UserRankings,
-    Scorer,
-    MAPAtK, 
-    NDCGAtK, 
-    PrecisionAtK, 
-    RecallAtK,
-    FCP, 
-    MAE, 
-    RMSE,
-    fcp,
-    mae,
-    rmse,
-    map_at_k,
-    ndcg_at_k,
-    precision_at_k,
-    recall_at_k,
-    generate_rankings,
-    get_relevant_items,
-)
-
-from .modelling import (
-    save_model,
-    save_evaluation,
-)
-
-from .model_selection import (
-    TemporalUserSplit,
-    average_cv_results,
-    cross_validate,
-    temporal_user_split,
-)
-
-from .recommenders import (
-    Recommender
-)
-
-from .types import (
-    ItemId,
-    Rating,
-    Testset,
-    UserId,
-)
-
-from .utils import (
-    Formatter,
-    abbreviate_names,
-    highlight_text,
-)
-
+# Aggregate each submodule's public names into one flat list.
 __all__ = [
-    "CandidateSampler",
-    "RelevantItems",
-    "UserRankings",
-    "Scorer",
-    "MAPAtK",
-    "NDCGAtK",
-    "PrecisionAtK",
-    "RecallAtK",
-    "FCP",
-    "MAE",
-    "RMSE",
-    "Scorer",
-    "MAPAtK",
-    "NDCGAtK",
-    "PrecisionAtK",
-    "RecallAtK",
-    "FCP",
-    "MAE",
-    "RMSE",
-    "Formatter",
-    "Recommender",
-    "ItemId", 
-    "Rating", 
-    "TemporalUserSplit",
-    "Testset", 
-    "UserId", 
-    "abbreviate_names",
-    "average_cv_results",
-    "calc_associations",
-    "chi2_test",
-    "cross_validate",
-    "distributions_test",
-    "get_folds_files",
-    "get_relevant_items",
-    "highlight_text",
-    "map_at_k",
-    "materialize_folds",
-    "ndcg_at_k",
-    "normal_tests",
-    "precision_at_k",
-    "profile_features",
-    "recall_at_k",
-    "remove_cold_start_cases",
-    "save_algorithm",
-    "save_evaluation",
-    "summarize_dataset",
-    "summarize_features",
-    "temporal_user_split",
-    "vc_table",
+    name
+    for module in _submodules
+    for name in module.__all__
 ]
+
+# Add the two names imported directly above, since they aren't part
+# of any submodule's __all__ (see the circular-import note above).
+__all__.extend([
+    "cross_validate",
+    "evaluate_models",
+])
+
+# Bind every submodule's public names as attributes of this package,
+# so e.g. `bars.RMSE` works without a matching explicit import above.
+globals().update({
+    name: getattr(module, name)
+    for module in _submodules
+    for name in module.__all__
+})

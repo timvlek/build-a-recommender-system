@@ -1,0 +1,11 @@
+axes.grid: False
+
+axes.spines.bottom: True
+axes.spines.left: False
+axes.spines.right: False
+axes.spines.top: False
+
+xtick.labeltop: False
+xtick.labelbottom: True
+ytick.labelleft: True
+ytick.labelright: False

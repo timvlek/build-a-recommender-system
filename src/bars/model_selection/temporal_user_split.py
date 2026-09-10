@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from math import floor
-from math import floor
 import warnings
 
 import pandas as pd
@@ -92,48 +91,6 @@ class TemporalUserSplit(BaseCrossValidator):
             X_sorted[self.user_col]
             .value_counts()
         )
-
-        # Determine how many test observations each user needs.
-        #
-        # The test size is calculated from the portion of the
-        # user's history that remains after the initial training
-        # window.
-        # available_for_tests = (
-        #     user_counts
-        #     -
-        #     self.min_train_interactions
-        # )
-
-        # test_counts = (
-        #     available_for_tests * self.test_size
-        # ).astype(int)
-
-        # test_counts = test_counts.clip(
-        #     lower=self.min_test_interactions
-        # )
-
-        # # A user must have enough data for all test folds.
-        # required_interactions = (
-        #     self.min_train_interactions
-        #     +
-        #     self.n_splits * self.min_test_interactions
-        # )
-
-        # eligible_user_counts = user_counts[
-        #     user_counts >= required_interactions
-        # ]
-
-        # eligible_users = eligible_user.index
-
-        # available_for_tests = (
-        #     user_counts
-        #     -
-        #     self.min_train_interactions
-        # )
-
-        # user_test_counts = (
-        #     eligible_user_counts * self.test_size
-        # ).astype(int)
 
         test_counts = ( user_counts /
             (

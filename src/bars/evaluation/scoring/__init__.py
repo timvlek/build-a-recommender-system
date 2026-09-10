@@ -2,8 +2,8 @@ from .base import Scorer
 from .ranking import (
     MAPAtK, 
     NDCGAtK,
-    PrecisionAtK, 
-    RecallAtK,
+    PrecisionK,
+    RecallK,
 )
 from .rating import (
     FCP, 
@@ -15,8 +15,8 @@ __all__ = [
     "Scorer",
     "MAPAtK",
     "NDCGAtK",
-    "PrecisionAtK",
-    "RecallAtK",
+    "PrecisionK",
+    "RecallK",
     "FCP",
     "MAE",
     "RMSE",

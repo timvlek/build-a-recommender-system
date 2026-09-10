@@ -1,18 +1,18 @@
 from __future__ import annotations
 
-from ...evaluation_context import EvaluationContext
+from ....model_selection.evaluation_context import EvaluationContext
 from ...metrics.ranking import precision
 from ..base import Scorer
 
 
-class PrecisionAtK(Scorer):
+class PrecisionK(Scorer):
     """
     Precision@k evaluation scorer.
     """
 
-    lower_is_better = False
-    requires_predictions = False
-    requires_rankings = True
+    lower_is_better: bool = False
+    requires_predictions: bool = False
+    requires_recommendations: bool = True
 
     def __init__(
         self, 
@@ -22,10 +22,10 @@ class PrecisionAtK(Scorer):
 
     def __call__(
         self,
-        context: EvaluationContext,
+        ec: EvaluationContext,
     ) -> float:
         return precision(
-            rankings=context.rankings,
-            relevant_items=context.relevant_items,
+            recommendations=ec.recommendations,
+            relevant_items=ec.relevant_items,
             k=self.k,
         )

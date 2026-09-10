@@ -5,7 +5,6 @@ from collections.abc import Sequence
 
 from ..types import CandidateStrategy
 
-
 class CandidateSampler:
     """
     Generate candidate items for recommender evaluation.
@@ -31,51 +30,44 @@ class CandidateSampler:
         self,
         *,
         all_items: set[int | str],
-        seen_items: dict[int | str, set[int | str]],
+        user_items: dict[int | str, set[int | str]],
         popular_items: Sequence[int | str] | None = None,
     ) -> None:
+        """Store the fold catalog, user history, and popular item order."""
 
         self._all_items = all_items
-        self._seen_items = seen_items
+        self._user_items = user_items
+        self._popular_items = popular_items
 
-        if self.strategy in {
-            "popular",
-            "hybrid",
-        }:
-
-            if popular_items is None:
-                raise ValueError(
-                    "popular_items required for popular sampling"
-                )
-
-            self._popular_items = popular_items
+        if (
+            self.strategy in {"popular", "hybrid"}
+            and self._popular_items is None
+        ):
+            raise ValueError(
+                "popular_items is required for popular or hybrid sampling"
+            )
 
 
     def sample(
         self,
         *,
-        user_id: int | str,
+        raw_uid: int | str,
         relevant_items: set[int | str],
     ) -> set[int | str]:
+        """Return relevant items plus negatives for one raw user ID."""
 
+        seen_items = self._user_items.get(raw_uid, set())
+        candidate_items = set(relevant_items)
+    
         # Full catalog evaluation.
         if self.strategy == "full":
 
-            return (
-                self._all_items
-                - self._seen_items[user_id]
-            )
-
-        seen_items = self._seen_items[user_id]
-        candidates = set(relevant_items)
+            return self._all_items - seen_items
 
         # Random negatives.
-        if self.strategy in {
-            "random",
-            "hybrid",
-        }:
+        if self.strategy in {"random", "hybrid"}:
 
-            candidates.update(
+            candidate_items.update(
                 self._random_candidates(
                     seen_items,
                     relevant_items,
@@ -83,36 +75,30 @@ class CandidateSampler:
             )
 
         # Popular negatives.
-        if self.strategy in {
-            "popular",
-            "hybrid",
-        }:
+        if self.strategy in {"popular", "hybrid"}:
 
-            candidates.update(
+            candidate_items.update(
                 self._popular_candidates(
                     seen_items,
                     relevant_items,
                 )
             )
 
-        return candidates
-
+        return candidate_items
 
     def _random_candidates(
         self,
-        seen_items: set[int | str],
+        user_items: set[int | str],
         relevant_items: set[int | str],
     ) -> set[int | str]:
 
         available = (
             self._all_items
-            - seen_items
+            - user_items
             - relevant_items
         )
 
-        population = sorted(
-            available
-        )
+        population = sorted(available)
 
         return set(
             self.random.sample(
@@ -127,21 +113,21 @@ class CandidateSampler:
 
     def _popular_candidates(
         self,
-        seen_items: set[int | str],
+        user_items: set[int | str],
         relevant_items: set[int | str],
     ) -> set[int | str]:
 
         candidates = []
 
-        for item_id in self._popular_items:
+        for raw_iid in self._popular_items:
 
-            if item_id in seen_items:
+            if raw_iid in user_items:
                 continue
 
-            if item_id in relevant_items:
+            if raw_iid in relevant_items:
                 continue
 
-            candidates.append(item_id)
+            candidates.append(raw_iid)
 
             if len(candidates) >= self.n_popular:
                 break

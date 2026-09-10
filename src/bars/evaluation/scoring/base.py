@@ -1,20 +1,22 @@
 from __future__ import annotations
 
-from typing import Protocol
-from ..evaluation_context import EvaluationContext
+from abc import ABC, abstractmethod
 
+from ...model_selection.evaluation_context import EvaluationContext
 
-class Scorer(Protocol):
+class Scorer(ABC):
     """
-    Callable interface for an evaluation scorer.
+    Base class for an evaluation scorer.
 
     A scorer consumes an EvaluationContext and returns a
     scalar evaluation score.
     """
 
+    lower_is_better: bool
     requires_predictions: bool
-    requires_rankings: bool
+    requires_recommendations: bool
 
+    @abstractmethod
     def __call__(
         self,
         context: EvaluationContext,
